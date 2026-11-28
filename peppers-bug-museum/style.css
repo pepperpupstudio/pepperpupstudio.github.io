@@ -1,0 +1,121 @@
+/* Pepper’s Bug Museum: fonts and colors (from site.json), then the shared layout (templates/app-site/site.css). */
+@font-face { font-family: 'Rubik'; font-style: normal; font-weight: 400 800; font-display: swap; src: url(fonts/rubik-latin-400-800.woff2) format('woff2'); }
+@font-face { font-family: 'Atkinson Hyperlegible'; font-style: normal; font-weight: 400; font-display: swap; src: url(fonts/atkinsonhyperlegible-latin-400.woff2) format('woff2'); }
+@font-face { font-family: 'Atkinson Hyperlegible'; font-style: normal; font-weight: 700; font-display: swap; src: url(fonts/atkinsonhyperlegible-latin-700.woff2) format('woff2'); }
+:root { color-scheme: light dark; --font-display: "Rubik", "Avenir Next", system-ui, sans-serif; --font-body: "Atkinson Hyperlegible", "Avenir Next", system-ui, sans-serif; --grain-img: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .45 0 0 0 0 .38 0 0 0 0 .28 0 0 0 .1 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"); --bg: #f6f8f8; --surface: #ffffff; --surface-2: #eef3f4; --ink: #14181c; --ink-2: #4f5963; --line: #c9d8dc; --link: #c2410c; --accent: #ff5a1f; --kicker: #4e86c4; --button: #14181c; --on-button: #ffffff; --shade: rgba(20, 24, 28, .08); --shade-2: rgba(20, 24, 28, .20); --meander: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='26' height='14'%3E%3Cpath d='M2 7h8' fill='none' stroke='%23ff5a1f' stroke-width='2' stroke-linecap='round'/%3E%3Cpath d='M19 2.5Q19.9 6.1 23.5 7Q19.9 7.9 19 11.5Q18.1 7.9 14.5 7Q18.1 6.1 19 2.5Z' fill='%234e86c4'/%3E%3C/svg%3E"); --grain: 0; }
+@media (prefers-color-scheme: dark) { :root { --bg: #050607; --surface: #101316; --surface-2: #171b1f; --ink: #e6ecef; --ink-2: #9aa4ac; --line: #2a3036; --link: #3cc8c0; --accent: #e2508f; --kicker: #3cc8c0; --button: #3cc8c0; --on-button: #050607; --shade: rgba(0, 0, 0, .40); --shade-2: rgba(0, 0, 0, .60); --meander: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='26' height='14'%3E%3Cpath d='M2 7h8' fill='none' stroke='%23e2508f' stroke-width='2' stroke-linecap='round'/%3E%3Cpath d='M19 2.5Q19.9 6.1 23.5 7Q19.9 7.9 19 11.5Q18.1 7.9 14.5 7Q18.1 6.1 19 2.5Z' fill='%233cc8c0'/%3E%3C/svg%3E"); --grain: 0; } }
+
+/* The pages of one app on our public website: its page, help and contact, privacy policy.
+   make_app_site.py writes the app's tokens (fonts, colors, the Greek-key border) above this file,
+   so every app's pages share this layout and wear the app's own look. Nothing is loaded from other websites. */
+
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+body {
+  margin: 0; background: var(--bg); color: var(--ink);
+  font: 400 18px/1.65 var(--font-body); -webkit-font-smoothing: antialiased;
+}
+body::before {   /* paper grain, light pages only */
+  content: ""; position: fixed; inset: 0; z-index: 10; pointer-events: none; opacity: var(--grain);
+  mix-blend-mode: multiply; background-image: var(--grain-img);
+}
+.wrap {
+  width: 100%; max-width: 46rem; margin: 0 auto;
+  padding-left: max(16px, env(safe-area-inset-left)); padding-right: max(16px, env(safe-area-inset-right));
+}
+a { color: var(--link); text-decoration-thickness: 1.5px; text-underline-offset: 3px; }
+a:hover { text-decoration-thickness: 2.5px; }
+:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; border-radius: 6px; }
+p { margin: 0 0 14px; }
+strong { font-weight: 700; }
+
+/* the masthead: app icon, name and the three pages */
+.masthead .bar {
+  display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 10px 24px;
+  padding-top: max(18px, env(safe-area-inset-top)); padding-bottom: 14px;
+}
+.brand { display: flex; align-items: center; gap: 12px; color: var(--ink); text-decoration: none; min-width: 0; }
+.brand img { width: 48px; height: 48px; flex: none; border-radius: 11px; box-shadow: 0 0 0 1px var(--line), 0 6px 14px var(--shade); }
+.brand b { display: block; font: 600 20px/1.15 var(--font-display); letter-spacing: -.005em; }
+.brand small { display: block; font-size: 14px; line-height: 1.3; color: var(--ink-2); }
+nav { display: flex; flex-wrap: wrap; gap: 4px; }
+nav a {
+  display: inline-flex; align-items: center; min-height: 44px; padding: 0 14px; border-radius: 999px;
+  color: var(--ink); font-weight: 700; font-size: 16px; text-decoration: none;
+}
+nav a:hover { background: var(--surface-2); }
+nav a[aria-current="page"] { background: var(--surface); box-shadow: inset 0 0 0 1.5px var(--line); }
+.meander { height: 14px; background: var(--meander) repeat-x center / 26px 14px; }
+
+/* the reading column */
+main { padding-top: 34px; padding-bottom: 56px; }
+h1, h2 { font-family: var(--font-display); font-weight: 600; letter-spacing: -.01em; color: var(--ink); }
+h1 { font-size: clamp(34px, 7vw, 46px); line-height: 1.08; margin: 0 0 10px; }
+h2 { font-size: 26px; line-height: 1.2; margin: 44px 0 10px; }
+h3 { font-size: 19px; line-height: 1.35; margin: 30px 0 6px; }
+h2 + h3 { margin-top: 18px; }
+.dateline { color: var(--ink-2); font-size: 16px; margin-bottom: 26px; }
+ul, ol { margin: 0 0 14px; padding-left: 1.35em; }
+li { margin: 5px 0; padding-left: 4px; }
+li::marker { color: var(--accent); font-weight: 700; }
+
+/* "In short", and the contact card */
+.short, .card {
+  background: var(--surface); border-radius: 22px; padding: 20px 24px; margin: 6px 0 30px;
+  box-shadow: inset 0 0 0 1.5px var(--line), 0 10px 24px var(--shade);
+}
+.short p:last-child, .card p:last-child { margin-bottom: 0; }
+.short::before {
+  content: "In short"; display: block; margin-bottom: 6px;
+  font-size: 13px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--kicker);
+}
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; min-height: 48px; padding: 0 26px; margin: 4px 0 18px;
+  border-radius: 999px; background: var(--button); color: var(--on-button); font-weight: 700; font-size: 18px; text-decoration: none;
+  box-shadow: 0 8px 18px var(--shade);
+}
+.btn:hover { filter: brightness(1.06); }
+
+/* the app's page */
+.hero { text-align: center; padding: 10px 0 6px; }
+.hero .appicon { width: 132px; height: 132px; border-radius: 30px; box-shadow: 0 0 0 1px var(--line), 0 18px 40px var(--shade-2); }
+.hero h1 { margin-top: 22px; }
+.hero .sub { font: 600 22px/1.3 var(--font-display); color: var(--ink-2); margin-bottom: 18px; }
+.hero .lead { font-size: 20px; max-width: 34rem; margin: 0 auto 20px; }
+.facts { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; list-style: none; padding: 0; margin: 0 0 8px; }
+.facts li {
+  margin: 0; padding: 6px 14px; border-radius: 999px; background: var(--surface); font-size: 15px; font-weight: 700;
+  box-shadow: inset 0 0 0 1.5px var(--line);
+}
+.hero .btn { margin-top: 14px; }
+
+/* the site's front page: our apps */
+.apps { list-style: none; padding: 0; display: grid; gap: 14px; }
+.apps a {
+  display: flex; align-items: center; gap: 16px; padding: 16px 18px; border-radius: 22px; background: var(--surface);
+  color: var(--ink); text-decoration: none; box-shadow: inset 0 0 0 1.5px var(--line), 0 10px 24px var(--shade);
+}
+.apps img { width: 72px; height: 72px; border-radius: 17px; flex: none; }
+.apps b { display: block; font: 600 22px/1.2 var(--font-display); }
+.apps span span { display: block; color: var(--ink-2); font-size: 16px; }
+
+/* a value site.json does not have yet: shown on drafts, refused by --check */
+mark.todo { background: #ffe066; color: #4a3300; padding: 1px 7px; border-radius: 6px; font-weight: 700; }
+
+footer { padding-bottom: max(36px, env(safe-area-inset-bottom)); color: var(--ink-2); font-size: 15px; }
+footer p { margin-top: 18px; }
+footer a { color: var(--ink-2); }
+
+@media (max-width: 540px) {
+  body { font-size: 17px; }
+  main { padding-top: 26px; }
+  nav { width: 100%; margin-left: -14px; }
+  h2 { font-size: 23px; margin-top: 36px; }
+  .short, .card { padding: 18px 18px; border-radius: 18px; }
+  .hero .appicon { width: 112px; height: 112px; border-radius: 26px; }
+  .hero .lead { font-size: 18px; }
+}
+@media print {
+  body::before, nav, .meander { display: none; }
+  body { background: #fff; color: #000; }
+}
