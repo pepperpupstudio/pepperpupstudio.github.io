@@ -1,0 +1,5 @@
+/* The studio front page's three typefaces, self-hosted (SIL Open Font License; the licences are next to the files). */
+@font-face { font-family: 'Fraunces'; src: url('fonts/fraunces-latin-500-700.woff2') format('woff2'); font-weight: 500 700; font-style: normal; font-display: swap; }
+@font-face { font-family: 'Edu NSW ACT Foundation'; src: url('fonts/edunswactfoundation-latin-400-700.woff2') format('woff2'); font-weight: 400 700; font-style: normal; font-display: swap; }
+@font-face { font-family: 'Atkinson Hyperlegible'; src: url('fonts/atkinsonhyperlegible-latin-400.woff2') format('woff2'); font-weight: 400; font-style: normal; font-display: swap; }
+@font-face { font-family: 'Atkinson Hyperlegible'; src: url('fonts/atkinsonhyperlegible-latin-700.woff2') format('woff2'); font-weight: 700; font-style: normal; font-display: swap; }

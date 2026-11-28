@@ -1,17 +1,471 @@
 <!doctype html>
 <html lang="en">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <title>Pepper Pup Studio</title>
-  <meta name="color-scheme" content="light dark">
-  <link rel="icon" type="image/png" sizes="64x64" href="peppers-bug-museum/icon-64.png">
-  <link rel="stylesheet" href="peppers-bug-museum/style.css">
+<!-- The studio front page, "Field Journal" (chosen 2026-11-28). make_app_site.py fills in Pepper Pup Studio, teawhale@icloud.com,
+     2026 and         <article class="label" aria-labelledby="peppers-odyssey-h">
+          <div class="label-top">
+            <div class="taped"><img src="peppers-odyssey/icon-256.png" srcset="peppers-odyssey/icon-128.png 128w, peppers-odyssey/icon-256.png 256w, peppers-odyssey/icon-512.png 512w" sizes="88px" width="88" height="88" alt=""><span class="tape"></span><span class="tape"></span></div>
+            <div>
+              <p class="label-no">No. 1</p>
+              <h3 id="peppers-odyssey-h">Pepper’s Odyssey</h3>
+              <p class="label-sub">Greek Myths for Young Readers</p>
+            </div>
+          </div>
+          <p class="label-sum">Pepper, a ginger puppy, leads young readers through fourteen Greek myths, read aloud with every word lit up as it is spoken.</p>
+          <dl><div><dt>Habitat</dt><dd>iPhone and iPad</dd></div><div><dt>Range</dt><dd>ages 6 to 8</dd></div></dl>
+          <p class="stamp">Coming soon <span>to iPhone and iPad</span></p>
+          <p class="label-links"><a href="peppers-odyssey/">The game’s page<span class="vh">: Pepper’s Odyssey</span></a><a href="peppers-odyssey/privacy/">Privacy policy<span class="vh">: Pepper’s Odyssey</span></a></p>
+        </article>
+        <article class="label" aria-labelledby="peppers-night-flight-h">
+          <div class="label-top">
+            <div class="taped"><img src="peppers-night-flight/icon-256.png" srcset="peppers-night-flight/icon-128.png 128w, peppers-night-flight/icon-256.png 256w, peppers-night-flight/icon-512.png 512w" sizes="88px" width="88" height="88" alt=""><span class="tape"></span><span class="tape"></span></div>
+            <div>
+              <p class="label-no">No. 2</p>
+              <h3 id="peppers-night-flight-h">Pepper’s Night Flight</h3>
+              <p class="label-sub">Christmas Eve Around the World</p>
+            </div>
+          </div>
+          <p class="label-sum">Pepper, a ginger puppy in a flying cap, is Santa’s navigator. Follow midnight around the turning Earth on Christmas Eve: thirteen real places, real science, and a drawing at every stop.</p>
+          <dl><div><dt>Habitat</dt><dd>iPhone and iPad</dd></div><div><dt>Range</dt><dd>ages 6 to 8</dd></div></dl>
+          <p class="stamp">Coming soon <span>to iPhone and iPad</span></p>
+          <p class="label-links"><a href="peppers-night-flight/">The game’s page<span class="vh">: Pepper’s Night Flight</span></a><a href="peppers-night-flight/privacy/">Privacy policy<span class="vh">: Pepper’s Night Flight</span></a></p>
+        </article>
+        <article class="label" aria-labelledby="peppers-bug-museum-h">
+          <div class="label-top">
+            <div class="taped"><img src="peppers-bug-museum/icon-256.png" srcset="peppers-bug-museum/icon-128.png 128w, peppers-bug-museum/icon-256.png 256w, peppers-bug-museum/icon-512.png 512w" sizes="88px" width="88" height="88" alt=""><span class="tape"></span><span class="tape"></span></div>
+            <div>
+              <p class="label-no">No. 3</p>
+              <h3 id="peppers-bug-museum-h">Pepper’s Bug Museum</h3>
+              <p class="label-sub">Insects for Young Scientists</p>
+            </div>
+          </div>
+          <p class="label-sum">Pepper, a ginger puppy with a drafting pencil, runs a museum of insects. Open eight drawers, meet each insect in its own words, look closer under the microscope, and draw what you find.</p>
+          <dl><div><dt>Habitat</dt><dd>iPhone and iPad</dd></div><div><dt>Range</dt><dd>ages 6 to 8</dd></div></dl>
+          <p class="stamp">Coming soon <span>to iPhone and iPad</span></p>
+          <p class="label-links"><a href="peppers-bug-museum/">The game’s page<span class="vh">: Pepper’s Bug Museum</span></a><a href="peppers-bug-museum/privacy/">Privacy policy<span class="vh">: Pepper’s Bug Museum</span></a></p>
+        </article>
+        <div class="slot">
+          <span class="corner" aria-hidden="true"></span><span class="corner" aria-hidden="true"></span><span class="corner" aria-hidden="true"></span><span class="corner" aria-hidden="true"></span>
+          <p class="label-no">No. 4</p>
+          <h3>More to come</h3>
+          <p>More games are on the way.</p>
+        </div>: one specimen label per app folder that has an app.json, then a "More to come" slot.
+     Fonts and favicons come from this folder (copied to <site>/studio/). Pepper keeps his Comic Pepper shape. -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pepper Pup Studio</title>
+<meta name="description" content="Pepper Pup Studio makes calm, carefully made learning games for curious kids. Every game is read aloud, has no ads, no tracking and no accounts, and stars Pepper, a ginger puppy.">
+<meta name="color-scheme" content="light dark">
+<link rel="stylesheet" href="studio/fonts.css">
+<link rel="icon" type="image/png" sizes="64x64" href="studio/pepper-64.png">
+<link rel="apple-touch-icon" href="studio/pepper-180.png">
+<style>
+/* Pepper Pup Studio, "Field Journal": a naturalist's notebook. Sepia ink and watercolour on graph-ruled cream paper,
+   with things pasted in: a sketch card, specimen labels, pressed plants, app icons held down with paper tape.
+   At night it becomes a lantern-lit journal: pale ink on blue-black paper, and whatever is pasted in keeps its colours. */
+:root {
+  /* ---- colour roles: the day journal */
+  --paper: #F4EDDB;          /* cream journal paper */
+  --grid: #D8E0D9;           /* graph ruling, pale blue-green */
+  --rule: #CDBFA4;           /* hand-ruled lines between entries */
+  --ink: #2B221B;            /* sepia-black ink: text and line work */
+  --ink-2: #5A4B3E;          /* thinner ink: captions, secondary text */
+  --red: #A23A28;            /* field pencil red: kickers, numbers, the stamp */
+  --link: #1E4F73;           /* Prussian-blue ink: links */
+  --link-hover: #123A57;
+  --focus: #1E4F73;
+  --sheet: #FBF8F0;          /* pasted-in paper: the sketch card and the labels */
+  --sheet-edge: #E2D7C0;
+  --sheet-ink: #2B221B;      /* ink on pasted paper: the same day and night */
+  --sheet-ink-2: #5A4B3E;
+  --sheet-red: #A23A28;      /* pencil red, link blue and focus ring on pasted paper: the same day and night */
+  --sheet-link: #1E4F73;
+  --tape: #E3D2A2;           /* masking tape */
+  --wash-ochre: #E6C886;     /* watercolour laid under the icons */
+  --wash-sage: #BCCB9F;
+  --wash-lit: #F2D46B;       /* the word that is lit up */
+  --grid-img: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24'%3E%3Cpath d='M0 .5H24M.5 0V24' fill='none' stroke='%23D8E0D9'/%3E%3C/svg%3E");
+
+  /* ---- type: Fraunces for headings, Atkinson Hyperlegible for reading, Edu NSW ACT Foundation for short handwritten notes */
+  --font-head: 'Fraunces', 'Atkinson Hyperlegible', serif;
+  --font-body: 'Atkinson Hyperlegible', sans-serif;
+  --font-hand: 'Edu NSW ACT Foundation', 'Atkinson Hyperlegible', sans-serif;
+  --fs-label: 0.8125rem;                                   /* 13: printed small capitals on labels */
+  --fs-caption: 1rem;                                      /* 16: captions, field notes */
+  --fs-body: 1.125rem;                                     /* 18: reading */
+  --fs-entry: 1.1875rem;                                   /* 19: a game's description */
+  --fs-lead: 1.3125rem;                                    /* 21: the opening paragraph, main links */
+  --fs-tagline: clamp(1.375rem, 1.15rem + 0.9vw, 1.875rem);/* 22-30 */
+  --fs-h3: clamp(1.5rem, 1.3rem + 0.8vw, 1.9rem);          /* 24-30 */
+  --fs-h2: clamp(1.9rem, 1.45rem + 1.8vw, 2.75rem);        /* 30-44 */
+  --fs-h1: clamp(2.75rem, 1.8rem + 4.4vw, 5.25rem);        /* 44-84 */
+  --fs-hand: 1.375rem;                                     /* 22: handwriting is never set smaller */
+  --fs-hand-lg: 1.625rem;                                  /* 26 */
+  --lh-tight: 1.08; --lh-snug: 1.3; --lh-body: 1.6;
+  --track-caps: .14em;
+  /* writing on the drawings, in the drawings' own units */
+  --pic-note: 24px; --pic-name: 27px; --ruler-num: 11px; --ruler-note: 18px;
+
+  /* ---- space: the paper is ruled in 24 px squares; every gap is an eighth, quarter, half or whole number of squares */
+  --s-0: 3px; --s-1: 6px; --s-2: 12px; --s-3: 18px; --s-4: 24px; --s-5: 36px; --s-6: 48px; --s-7: 72px; --s-8: 96px;
+  --wrap: 1104px;
+  --gutter: clamp(16px, 4vw, 48px);
+  --measure: 62ch;
+  --tap: 48px;               /* the smallest thing you can tap */
+  --icon: 48px; --app-icon: 88px; --paw: 56px; --corner: 30px;
+
+  /* ---- radius: paper is cut square; only app icons, buttons and focus rings are rounded */
+  --r-0: 0; --r-1: 3px; --r-2: 8px; --r-icon: 22.5%;
+
+  /* ---- motion: only when you do something, never on its own */
+  --dur-1: 140ms; --dur-2: 380ms; --dur-3: 700ms;
+  --ease: cubic-bezier(.3, .7, .2, 1);
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    /* the night journal: blue-black paper, pale ink, written by lantern light */
+    --paper: #10151F;
+    --grid: #1C2433;
+    --rule: #303A4C;
+    --ink: #EDE6D4;
+    --ink-2: #C3B9A5;
+    --red: #F08A72;
+    --link: #A8CCEB;
+    --link-hover: #D4E7F7;
+    --focus: #F3C46A;          /* lantern light */
+    --sheet: #F1E9D6;
+    --sheet-edge: #CDBF9F;
+    --tape: #C9B783;
+    --wash-ochre: #4A3D22;
+    --wash-sage: #2D3B2B;
+    --wash-lit: #8C6E1E;
+    --grid-img: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24'%3E%3Cpath d='M0 .5H24M.5 0V24' fill='none' stroke='%231C2433'/%3E%3C/svg%3E");
+  }
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+body {
+  margin: 0;
+  background-color: var(--paper);
+  background-image: var(--grid-img);
+  background-size: var(--s-4) var(--s-4);
+  color: var(--ink);
+  font-family: var(--font-body);
+  font-size: var(--fs-body);
+  line-height: var(--lh-body);
+  overflow-wrap: break-word;
+}
+img, svg { max-width: 100%; }
+h1, h2, h3 { font-family: var(--font-head); color: var(--ink); margin: 0; line-height: var(--lh-tight); text-wrap: balance; }
+h1 { font-size: var(--fs-h1); font-weight: 700; letter-spacing: -0.015em; }
+h2 { font-size: var(--fs-h2); font-weight: 650; letter-spacing: -0.01em; }
+h3 { font-size: var(--fs-h3); font-weight: 650; }
+p { margin: 0; text-wrap: pretty; }
+a { color: var(--link); text-decoration-line: underline; text-decoration-thickness: 1.5px; text-underline-offset: 0.22em;
+  transition: color var(--dur-1) var(--ease), text-decoration-thickness var(--dur-1) var(--ease); }
+a:hover { color: var(--link-hover); text-decoration-thickness: 2.5px; }
+:focus-visible { outline: 3px solid var(--focus); outline-offset: var(--s-0); border-radius: var(--r-1); }
+.wrap { width: min(100% - 2 * var(--gutter), var(--wrap)); margin-inline: auto; }
+.skip { position: absolute; left: var(--s-2); top: -100px; z-index: 2; background: var(--sheet); color: var(--sheet-ink); padding: var(--s-2) var(--s-3); }
+.skip:focus { top: var(--s-2); }
+.nowrap { white-space: nowrap; }
+
+/* ---------- small parts used everywhere */
+.kicker { font-family: var(--font-hand); font-weight: 600; font-size: var(--fs-hand); line-height: var(--lh-snug); color: var(--red); margin-bottom: var(--s-1); }
+.hand { font-family: var(--font-hand); font-weight: 500; }
+.tape { position: absolute; width: 58px; height: 18px; background: var(--tape); opacity: .82;
+  clip-path: polygon(0 8%, 6% 0, 94% 4%, 100% 0, 97% 34%, 100% 62%, 96% 100%, 4% 96%, 0 100%, 3% 66%, 0 38%); }
+.icon { width: var(--icon); height: var(--icon); flex: none; }
+.i-ink { fill: none; stroke: var(--ink); stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.i-slash { fill: none; stroke: var(--red); stroke-width: 2.2; stroke-linecap: round; }
+.i-wash { filter: url(#fj-wc); }
+.i-wash-ochre { fill: var(--wash-ochre); }
+.i-wash-sage { fill: var(--wash-sage); }
+.i-lit { fill: var(--wash-lit); }
+.i-arrow { width: 28px; height: 28px; flex: none; vertical-align: -0.32em; margin-left: var(--s-0); transition: transform var(--dur-2) var(--ease); }
+.i-arrow .i-ink { stroke: currentColor; stroke-width: 2.4; }
+.fig-no { display: block; font-weight: 700; font-size: var(--fs-label); letter-spacing: var(--track-caps); text-transform: uppercase; color: var(--ink-2); }
+
+/* ---------- the ruler printed along the top edge of the page (1 in = 96 px, 1 cm = 37.8 px: true proportion) */
+.ruler { height: 92px; overflow: hidden; }
+.ruler-svg { display: block; }
+.r-edge { fill: none; stroke: var(--ink-2); stroke-width: 1; opacity: .5; }
+.r-tick { fill: none; stroke: var(--ink-2); stroke-width: 1; }
+.r-num, .r-unit { font-family: var(--font-body); font-size: var(--ruler-num); font-weight: 700; fill: var(--ink-2); }
+.r-unit { font-weight: 400; }
+.r-arrow { fill: none; stroke: var(--red); stroke-width: 1.4; stroke-linecap: round; stroke-linejoin: round; }
+.r-note { font-family: var(--font-hand); font-weight: 600; font-size: var(--ruler-note); fill: var(--red); }
+
+/* ---------- masthead */
+.hero { display: grid; gap: var(--s-6); padding-block: var(--s-3) var(--s-7); }
+.return-to { font-family: var(--font-hand); font-weight: 500; font-size: var(--fs-hand); color: var(--ink-2); margin-bottom: var(--s-1); }
+.tagline { font-family: var(--font-head); font-weight: 500; font-size: var(--fs-tagline); line-height: var(--lh-snug); color: var(--ink-2); margin-top: var(--s-3); text-wrap: balance; }
+.lead { font-size: var(--fs-lead); max-width: 31em; margin-top: var(--s-5); }
+.cta { display: inline-block; padding-block: var(--s-2); font-weight: 700; font-size: var(--fs-lead); line-height: 1.4; }
+.cta { margin-top: var(--s-3); }
+@media (hover: hover) {
+  .cta:hover .i-arrow { transform: translateY(4px); }
+}
+@media (min-width: 880px) {
+  .hero { grid-template-columns: minmax(0, 1fr) minmax(340px, 440px); column-gap: var(--s-7); align-items: center; padding-bottom: var(--s-8); }
+}
+
+/* ---------- Fig. 1 and Fig. 2, with numbered captions as in a field notebook */
+.fig { margin: 0; }
+.fig > svg { display: block; width: 100%; height: auto; }
+.fig figcaption { font-size: var(--fs-caption); line-height: 1.55; color: var(--ink-2); max-width: 46ch; margin-top: var(--s-2); }
+
+/* Fig. 1, Pepper's sketch card. Pepper is Comic Pepper, shape for shape; this look only re-inks his outline in sepia
+   and gives him a kit: the card he is drawn on, taped into the journal, with his traits written round him. */
+.fig-pepper { width: 100%; max-width: 440px; justify-self: center; }
+.fig-pepper > svg { cursor: pointer; -webkit-tap-highlight-color: transparent; }
+@media (max-width: 519px) { .fig-pepper > svg { width: calc(100% + 2 * var(--s-1)); max-width: none; margin-inline: calc(-1 * var(--s-1)); } }
+.card-paper { fill: var(--sheet); stroke: var(--sheet-edge); stroke-width: 1; }
+.tape-s, .tape-p { fill: var(--tape); opacity: .82; }
+.note { font-family: var(--font-hand); font-weight: 500; font-size: var(--pic-note); fill: var(--sheet-ink); }
+.leader { fill: none; stroke: var(--sheet-ink-2); stroke-width: 1.3; stroke-linecap: round; }
+.leader-dot { fill: var(--sheet-ink-2); }
+.binom { font-family: var(--font-hand); font-weight: 600; font-size: var(--pic-name); fill: var(--sheet-ink); }
+.binom-u { fill: none; stroke: var(--sheet-ink); stroke-width: 1.5; stroke-linecap: round; }
+/* he tilts his head when you tap (or point at) him, and his ear keeps hanging straight down */
+.pep .head, .pep .ear { transition: transform var(--dur-2) var(--ease); }
+.pep.is-tilted .head { transform: rotate(-9deg); }
+.pep.is-tilted .ear { transform: rotate(9deg); }
+@media (hover: hover) {
+  .fig-pepper > svg:hover .pep .head { transform: rotate(-9deg); }
+  .fig-pepper > svg:hover .pep .ear { transform: rotate(9deg); }
+}
+
+/* ---------- sections */
+.section { padding-block: var(--s-7) var(--s-8); border-top: 1.5px solid var(--rule); }
+.section-head { max-width: var(--measure); }
+
+/* the promises: a field checklist */
+.checklist { display: grid; gap: var(--s-5) var(--s-7); margin-top: var(--s-6); }
+@media (min-width: 760px) { .checklist { grid-template-columns: 1fr 1fr; } }
+.col-label { font-family: var(--font-hand); font-weight: 600; font-size: var(--fs-hand); color: var(--ink-2); padding-bottom: var(--s-1); border-bottom: 1.5px solid var(--rule); margin-bottom: var(--s-2); }
+.promise-list { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--s-1); }
+.promise-list li { display: flex; align-items: center; gap: var(--s-3); min-height: 56px; font-size: var(--fs-lead); line-height: 1.35; }
+
+/* the games: one specimen label per game, all built from the same fields (copy one <article> to add a game) */
+.labels { display: grid; gap: var(--s-5); margin-top: var(--s-6); }
+@media (min-width: 760px) { .labels { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.label { position: relative; display: grid; gap: var(--s-3); align-content: start; background: var(--sheet); color: var(--sheet-ink);
+  padding: var(--s-4) var(--s-4) var(--s-3); border: 1.5px solid var(--sheet-ink); outline: 1px solid var(--sheet-ink); outline-offset: -7px; }
+.label a { color: var(--sheet-link); }
+.label :focus-visible { outline-color: var(--sheet-link); }
+.label-top { display: flex; align-items: center; gap: var(--s-3); }
+.taped { position: relative; flex: none; width: var(--app-icon); height: var(--app-icon); transform: rotate(-2.5deg); }
+.taped img { display: block; width: var(--app-icon); height: var(--app-icon); border-radius: var(--r-icon); }
+.taped .tape { top: -6px; left: -12px; transform: rotate(-32deg); }
+.taped .tape + .tape { top: auto; left: auto; bottom: -6px; right: -16px; transform: rotate(-28deg); }
+.label-no { font-family: var(--font-hand); font-weight: 600; font-size: var(--fs-hand); line-height: 1.2; color: var(--sheet-red); }
+.label h3 { color: var(--sheet-ink); }
+.label-sub { font-family: var(--font-head); font-weight: 500; font-size: var(--fs-entry); line-height: var(--lh-snug); color: var(--sheet-ink-2); margin-top: var(--s-0); text-wrap: balance; }
+.label-sum { font-size: var(--fs-body); line-height: 1.5; }
+.label dl { margin: 0; border-top: 1px solid var(--sheet-ink); }
+.label dl div { display: grid; grid-template-columns: 6.2em minmax(0, 1fr); align-items: baseline; column-gap: var(--s-2); padding: var(--s-0) 0; border-bottom: 1px dotted var(--sheet-ink-2); }
+.label dt { font-weight: 700; font-size: var(--fs-label); letter-spacing: .1em; text-transform: uppercase; color: var(--sheet-ink-2); }
+.label dd { margin: 0; font-family: var(--font-hand); font-weight: 500; font-size: var(--fs-hand); line-height: var(--lh-snug); }
+.stamp { justify-self: start; padding: var(--s-1) var(--s-2) 8px; border: 2px solid var(--sheet-red); border-radius: var(--r-1); color: var(--sheet-red);
+  font-family: var(--font-head); font-weight: 700; font-size: .9375rem; line-height: var(--lh-snug); letter-spacing: .06em; text-transform: uppercase; transform: rotate(-1.5deg); }
+.stamp span { display: block; font-family: var(--font-body); letter-spacing: 0; text-transform: none; font-size: var(--fs-caption); }
+.label-links { display: flex; flex-wrap: wrap; gap: 0 var(--s-4); }
+.label-links a { display: inline-flex; align-items: center; min-height: var(--tap); font-weight: 700; }
+.vh { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+/* the empty place kept for the next game, with photo corners waiting */
+.slot { position: relative; display: grid; align-content: center; gap: var(--s-1); min-height: 220px; padding: var(--s-5); }
+.corner { position: absolute; width: var(--corner); height: var(--corner); background: var(--ink-2); opacity: .9; clip-path: polygon(0 0, 100% 0, 0 100%); }
+.corner:nth-of-type(1) { top: 0; left: 0; }
+.corner:nth-of-type(2) { top: 0; right: 0; transform: scaleX(-1); }
+.corner:nth-of-type(3) { bottom: 0; left: 0; transform: scaleY(-1); }
+.corner:nth-of-type(4) { bottom: 0; right: 0; transform: scale(-1); }
+.slot .label-no { color: var(--red); }
+/* letters and privacy */
+.letters { display: grid; gap: var(--s-6) var(--s-7); }
+@media (min-width: 820px) { .letters { grid-template-columns: 1fr 1fr; } }
+.letter-p { margin-top: var(--s-3); max-width: 40ch; }
+.mail { display: inline-flex; align-items: center; min-height: var(--tap); font-weight: 700; font-size: var(--fs-lead); }
+.link-list { list-style: none; margin: var(--s-2) 0 0; padding: 0; }
+.link-list a { display: inline-flex; align-items: center; min-height: var(--tap); font-weight: 700; }
+
+/* footer */
+.foot { border-top: 1.5px solid var(--rule); padding-block: var(--s-6) var(--s-7); }
+.foot-inner { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--s-4) var(--s-6); }
+.track { display: flex; align-items: center; gap: var(--s-3); margin: 0; max-width: 38em; }
+.paw { width: var(--paw); height: var(--paw); flex: none; transform: rotate(-12deg); }
+.paw-ink { fill: var(--ink); }
+.track figcaption { font-size: var(--fs-caption); line-height: 1.5; color: var(--ink-2); }
+.copy { font-size: var(--fs-caption); color: var(--ink-2); }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { transition: none !important; animation: none !important; scroll-behavior: auto !important; }
+}
+</style>
 </head>
-<body class="page-home">
-  <main class="wrap">
-    <h1>Pepper Pup Studio</h1>
-    <ul class="apps"><li><a href="peppers-bug-museum/"><img src="peppers-bug-museum/icon-128.png" srcset="peppers-bug-museum/icon-128.png 1x, peppers-bug-museum/icon-256.png 2x" width="72" height="72" alt=""><span><b>Pepper’s Bug Museum</b><span>Insects for Young Scientists</span></span></a></li><li><a href="peppers-night-flight/"><img src="peppers-night-flight/icon-128.png" srcset="peppers-night-flight/icon-128.png 1x, peppers-night-flight/icon-256.png 2x" width="72" height="72" alt=""><span><b>Pepper’s Night Flight</b><span>Christmas Eve Around the World</span></span></a></li><li><a href="peppers-odyssey/"><img src="peppers-odyssey/icon-128.png" srcset="peppers-odyssey/icon-128.png 1x, peppers-odyssey/icon-256.png 2x" width="72" height="72" alt=""><span><b>Pepper’s Odyssey</b><span>Greek Myths for Young Readers</span></span></a></li></ul>
-  </main>
+<body>
+<a class="skip" href="#main">Skip to the main content</a>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <defs>
+    <!-- watercolour: the paint wanders a little past the pencil, pools darker at its rim, and dries unevenly -->
+    <filter id="fj-wc" x="-6%" y="-6%" width="112%" height="112%" color-interpolation-filters="sRGB">
+      <feTurbulence type="fractalNoise" baseFrequency=".04" numOctaves="2" seed="5" result="n"/>
+      <feDisplacementMap in="SourceGraphic" in2="n" scale="3.2" xChannelSelector="R" yChannelSelector="G" result="d"/>
+      <feMorphology in="d" operator="erode" radius="1" result="e"/>
+      <feComposite in="d" in2="e" operator="out" result="rim"/>
+      <feColorMatrix in="rim" type="matrix" values=".62 0 0 0 0  0 .6 0 0 0  0 0 .58 0 0  0 0 0 .55 0" result="rimD"/>
+      <feTurbulence type="fractalNoise" baseFrequency=".018" numOctaves="3" seed="12" result="m"/>
+      <feColorMatrix in="m" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  .9 0 0 0 .45" result="ma"/>
+      <feComposite in="d" in2="ma" operator="in" result="dv"/>
+      <feMerge><feMergeNode in="dv"/><feMergeNode in="rimD"/></feMerge>
+    </filter>
+  </defs>
+</svg>
+
+<header class="masthead">
+  <div class="ruler"><svg class="ruler-svg" width="100%" height="92" aria-hidden="true" focusable="false"><path class="r-edge" d="M0,.5H1600M0,59.5H1600"/><path class="r-tick" d="M14,0v14M17.8,0v5.5M21.6,0v5.5M25.3,0v5.5M29.1,0v5.5M32.9,0v9M36.7,0v5.5M40.5,0v5.5M44.2,0v5.5M48,0v5.5M51.8,0v14M55.6,0v5.5M59.4,0v5.5M63.1,0v5.5M66.9,0v5.5M70.7,0v9M74.5,0v5.5M78.3,0v5.5M82,0v5.5M85.8,0v5.5M89.6,0v14M93.4,0v5.5M97.1,0v5.5M100.9,0v5.5M104.7,0v5.5M108.5,0v9M112.3,0v5.5M116,0v5.5M119.8,0v5.5M123.6,0v5.5M127.4,0v14M131.2,0v5.5M134.9,0v5.5M138.7,0v5.5M142.5,0v5.5M146.3,0v9M150.1,0v5.5M153.8,0v5.5M157.6,0v5.5M161.4,0v5.5M165.2,0v14M169,0v5.5M172.7,0v5.5M176.5,0v5.5M180.3,0v5.5M184.1,0v9M187.9,0v5.5M191.6,0v5.5M195.4,0v5.5M199.2,0v5.5M203,0v14M206.8,0v5.5M210.5,0v5.5M214.3,0v5.5M218.1,0v5.5M221.9,0v9M225.7,0v5.5M229.4,0v5.5M233.2,0v5.5M237,0v5.5M240.8,0v14M244.6,0v5.5M248.3,0v5.5M252.1,0v5.5M255.9,0v5.5M259.7,0v9M263.4,0v5.5M267.2,0v5.5M271,0v5.5M274.8,0v5.5M278.6,0v14M282.3,0v5.5M286.1,0v5.5M289.9,0v5.5M293.7,0v5.5M297.5,0v9M301.2,0v5.5M305,0v5.5M308.8,0v5.5M312.6,0v5.5M316.4,0v14M320.1,0v5.5M323.9,0v5.5M327.7,0v5.5M331.5,0v5.5M335.3,0v9M339,0v5.5M342.8,0v5.5M346.6,0v5.5M350.4,0v5.5M354.2,0v14M357.9,0v5.5M361.7,0v5.5M365.5,0v5.5M369.3,0v5.5M373.1,0v9M376.8,0v5.5M380.6,0v5.5M384.4,0v5.5M388.2,0v5.5M392,0v14M395.7,0v5.5M399.5,0v5.5M403.3,0v5.5M407.1,0v5.5M410.9,0v9M414.6,0v5.5M418.4,0v5.5M422.2,0v5.5M426,0v5.5M429.7,0v14M433.5,0v5.5M437.3,0v5.5M441.1,0v5.5M444.9,0v5.5M448.6,0v9M452.4,0v5.5M456.2,0v5.5M460,0v5.5M463.8,0v5.5M467.5,0v14M471.3,0v5.5M475.1,0v5.5M478.9,0v5.5M482.7,0v5.5M486.4,0v9M490.2,0v5.5M494,0v5.5M497.8,0v5.5M501.6,0v5.5M505.3,0v14M509.1,0v5.5M512.9,0v5.5M516.7,0v5.5M520.5,0v5.5M524.2,0v9M528,0v5.5M531.8,0v5.5M535.6,0v5.5M539.4,0v5.5M543.1,0v14M546.9,0v5.5M550.7,0v5.5M554.5,0v5.5M558.3,0v5.5M562,0v9M565.8,0v5.5M569.6,0v5.5M573.4,0v5.5M577.1,0v5.5M580.9,0v14M584.7,0v5.5M588.5,0v5.5M592.3,0v5.5M596,0v5.5M599.8,0v9M603.6,0v5.5M607.4,0v5.5M611.2,0v5.5M614.9,0v5.5M618.7,0v14M622.5,0v5.5M626.3,0v5.5M630.1,0v5.5M633.8,0v5.5M637.6,0v9M641.4,0v5.5M645.2,0v5.5M649,0v5.5M652.7,0v5.5M656.5,0v14M660.3,0v5.5M664.1,0v5.5M667.9,0v5.5M671.6,0v5.5M675.4,0v9M679.2,0v5.5M683,0v5.5M686.8,0v5.5M690.5,0v5.5M694.3,0v14M698.1,0v5.5M701.9,0v5.5M705.7,0v5.5M709.4,0v5.5M713.2,0v9M717,0v5.5M720.8,0v5.5M724.6,0v5.5M728.3,0v5.5M732.1,0v14M735.9,0v5.5M739.7,0v5.5M743.4,0v5.5M747.2,0v5.5M751,0v9M754.8,0v5.5M758.6,0v5.5M762.3,0v5.5M766.1,0v5.5M769.9,0v14M773.7,0v5.5M777.5,0v5.5M781.2,0v5.5M785,0v5.5M788.8,0v9M792.6,0v5.5M796.4,0v5.5M800.1,0v5.5M803.9,0v5.5M807.7,0v14M811.5,0v5.5M815.3,0v5.5M819,0v5.5M822.8,0v5.5M826.6,0v9M830.4,0v5.5M834.2,0v5.5M837.9,0v5.5M841.7,0v5.5M845.5,0v14M849.3,0v5.5M853.1,0v5.5M856.8,0v5.5M860.6,0v5.5M864.4,0v9M868.2,0v5.5M872,0v5.5M875.7,0v5.5M879.5,0v5.5M883.3,0v14M887.1,0v5.5M890.9,0v5.5M894.6,0v5.5M898.4,0v5.5M902.2,0v9M906,0v5.5M909.7,0v5.5M913.5,0v5.5M917.3,0v5.5M921.1,0v14M924.9,0v5.5M928.6,0v5.5M932.4,0v5.5M936.2,0v5.5M940,0v9M943.8,0v5.5M947.5,0v5.5M951.3,0v5.5M955.1,0v5.5M958.9,0v14M962.7,0v5.5M966.4,0v5.5M970.2,0v5.5M974,0v5.5M977.8,0v9M981.6,0v5.5M985.3,0v5.5M989.1,0v5.5M992.9,0v5.5M996.7,0v14M1000.5,0v5.5M1004.2,0v5.5M1008,0v5.5M1011.8,0v5.5M1015.6,0v9M1019.4,0v5.5M1023.1,0v5.5M1026.9,0v5.5M1030.7,0v5.5M1034.5,0v14M1038.3,0v5.5M1042,0v5.5M1045.8,0v5.5M1049.6,0v5.5M1053.4,0v9M1057.1,0v5.5M1060.9,0v5.5M1064.7,0v5.5M1068.5,0v5.5M1072.3,0v14M1076,0v5.5M1079.8,0v5.5M1083.6,0v5.5M1087.4,0v5.5M1091.2,0v9M1094.9,0v5.5M1098.7,0v5.5M1102.5,0v5.5M1106.3,0v5.5M1110.1,0v14M1113.8,0v5.5M1117.6,0v5.5M1121.4,0v5.5M1125.2,0v5.5M1129,0v9M1132.7,0v5.5M1136.5,0v5.5M1140.3,0v5.5M1144.1,0v5.5M1147.9,0v14M1151.6,0v5.5M1155.4,0v5.5M1159.2,0v5.5M1163,0v5.5M1166.8,0v9M1170.5,0v5.5M1174.3,0v5.5M1178.1,0v5.5M1181.9,0v5.5M1185.7,0v14M1189.4,0v5.5M1193.2,0v5.5M1197,0v5.5M1200.8,0v5.5M1204.6,0v9M1208.3,0v5.5M1212.1,0v5.5M1215.9,0v5.5M1219.7,0v5.5M1223.4,0v14M1227.2,0v5.5M1231,0v5.5M1234.8,0v5.5M1238.6,0v5.5M1242.3,0v9M1246.1,0v5.5M1249.9,0v5.5M1253.7,0v5.5M1257.5,0v5.5M1261.2,0v14M1265,0v5.5M1268.8,0v5.5M1272.6,0v5.5M1276.4,0v5.5M1280.1,0v9M1283.9,0v5.5M1287.7,0v5.5M1291.5,0v5.5M1295.3,0v5.5M1299,0v14M1302.8,0v5.5M1306.6,0v5.5M1310.4,0v5.5M1314.2,0v5.5M1317.9,0v9M1321.7,0v5.5M1325.5,0v5.5M1329.3,0v5.5M1333.1,0v5.5M1336.8,0v14M1340.6,0v5.5M1344.4,0v5.5M1348.2,0v5.5M1352,0v5.5M1355.7,0v9M1359.5,0v5.5M1363.3,0v5.5M1367.1,0v5.5M1370.9,0v5.5M1374.6,0v14M1378.4,0v5.5M1382.2,0v5.5M1386,0v5.5M1389.7,0v5.5M1393.5,0v9M1397.3,0v5.5M1401.1,0v5.5M1404.9,0v5.5M1408.6,0v5.5M1412.4,0v14M1416.2,0v5.5M1420,0v5.5M1423.8,0v5.5M1427.5,0v5.5M1431.3,0v9M1435.1,0v5.5M1438.9,0v5.5M1442.7,0v5.5M1446.4,0v5.5M1450.2,0v14M1454,0v5.5M1457.8,0v5.5M1461.6,0v5.5M1465.3,0v5.5M1469.1,0v9M1472.9,0v5.5M1476.7,0v5.5M1480.5,0v5.5M1484.2,0v5.5M1488,0v14M1491.8,0v5.5M1495.6,0v5.5M1499.4,0v5.5M1503.1,0v5.5M1506.9,0v9M1510.7,0v5.5M1514.5,0v5.5M1518.3,0v5.5M1522,0v5.5M1525.8,0v14M14,60v-15M26,60v-4.5M38,60v-7M50,60v-4.5M62,60v-10M74,60v-4.5M86,60v-7M98,60v-4.5M110,60v-15M122,60v-4.5M134,60v-7M146,60v-4.5M158,60v-10M170,60v-4.5M182,60v-7M194,60v-4.5M206,60v-15M218,60v-4.5M230,60v-7M242,60v-4.5M254,60v-10M266,60v-4.5M278,60v-7M290,60v-4.5M302,60v-15M314,60v-4.5M326,60v-7M338,60v-4.5M350,60v-10M362,60v-4.5M374,60v-7M386,60v-4.5M398,60v-15M410,60v-4.5M422,60v-7M434,60v-4.5M446,60v-10M458,60v-4.5M470,60v-7M482,60v-4.5M494,60v-15M506,60v-4.5M518,60v-7M530,60v-4.5M542,60v-10M554,60v-4.5M566,60v-7M578,60v-4.5M590,60v-15M602,60v-4.5M614,60v-7M626,60v-4.5M638,60v-10M650,60v-4.5M662,60v-7M674,60v-4.5M686,60v-15M698,60v-4.5M710,60v-7M722,60v-4.5M734,60v-10M746,60v-4.5M758,60v-7M770,60v-4.5M782,60v-15M794,60v-4.5M806,60v-7M818,60v-4.5M830,60v-10M842,60v-4.5M854,60v-7M866,60v-4.5M878,60v-15M890,60v-4.5M902,60v-7M914,60v-4.5M926,60v-10M938,60v-4.5M950,60v-7M962,60v-4.5M974,60v-15M986,60v-4.5M998,60v-7M1010,60v-4.5M1022,60v-10M1034,60v-4.5M1046,60v-7M1058,60v-4.5M1070,60v-15M1082,60v-4.5M1094,60v-7M1106,60v-4.5M1118,60v-10M1130,60v-4.5M1142,60v-7M1154,60v-4.5M1166,60v-15M1178,60v-4.5M1190,60v-7M1202,60v-4.5M1214,60v-10M1226,60v-4.5M1238,60v-7M1250,60v-4.5M1262,60v-15M1274,60v-4.5M1286,60v-7M1298,60v-4.5M1310,60v-10M1322,60v-4.5M1334,60v-7M1346,60v-4.5M1358,60v-15M1370,60v-4.5M1382,60v-7M1394,60v-4.5M1406,60v-10M1418,60v-4.5M1430,60v-7M1442,60v-4.5M1454,60v-15M1466,60v-4.5M1478,60v-7M1490,60v-4.5M1502,60v-10M1514,60v-4.5M1526,60v-7M1538,60v-4.5M1550,60v-15"/><g class="r-num r-cm" text-anchor="middle"><text x="51.8" y="27">1</text><text x="89.6" y="27">2</text><text x="127.4" y="27">3</text><text x="165.2" y="27">4</text><text x="203" y="27">5</text><text x="240.8" y="27">6</text><text x="278.6" y="27">7</text><text x="316.4" y="27">8</text><text x="354.2" y="27">9</text><text x="392" y="27">10</text><text x="429.7" y="27">11</text><text x="467.5" y="27">12</text><text x="505.3" y="27">13</text><text x="543.1" y="27">14</text><text x="580.9" y="27">15</text><text x="618.7" y="27">16</text><text x="656.5" y="27">17</text><text x="694.3" y="27">18</text><text x="732.1" y="27">19</text><text x="769.9" y="27">20</text><text x="807.7" y="27">21</text><text x="845.5" y="27">22</text><text x="883.3" y="27">23</text><text x="921.1" y="27">24</text><text x="958.9" y="27">25</text><text x="996.7" y="27">26</text><text x="1034.5" y="27">27</text><text x="1072.3" y="27">28</text><text x="1110.1" y="27">29</text><text x="1147.9" y="27">30</text><text x="1185.7" y="27">31</text><text x="1223.4" y="27">32</text><text x="1261.2" y="27">33</text><text x="1299" y="27">34</text><text x="1336.8" y="27">35</text><text x="1374.6" y="27">36</text><text x="1412.4" y="27">37</text><text x="1450.2" y="27">38</text><text x="1488" y="27">39</text><text x="1525.8" y="27">40</text></g><g class="r-num"><text x="114" y="43">1</text><text x="210" y="43">2</text><text x="306" y="43">3</text><text x="402" y="43">4</text><text x="498" y="43">5</text><text x="594" y="43">6</text><text x="690" y="43">7</text><text x="786" y="43">8</text><text x="882" y="43">9</text><text x="978" y="43">10</text><text x="1074" y="43">11</text><text x="1170" y="43">12</text><text x="1266" y="43">13</text><text x="1362" y="43">14</text><text x="1458" y="43">15</text><text x="1554" y="43">16</text></g><text class="r-unit" x="18" y="27">cm</text><text class="r-unit" x="18" y="43">in</text><path class="r-arrow" d="M122,80 C114,78 110.5,72 110,64 M106.5,68 L110,63.5 L113.5,68"/><text class="r-note" x="126" y="86">1 in = 2.54 cm, exactly</text></svg></div>
+  <div class="wrap hero">
+    <div class="hero-text">
+      <h1>Pepper Pup Studio</h1>
+      <p class="tagline">Small learning games for curious kids.</p>
+      <p class="lead">Pepper Pup Studio makes calm, carefully made learning games for children who love to read, wonder and play. Every game is read aloud, hides something to find on every page, and stars Pepper, a ginger puppy based on our family’s real dog.</p>
+      <a class="cta" href="#games">See the <span class="nowrap">games <svg class="i-arrow" viewBox="0 0 40 40" aria-hidden="true" focusable="false"><path class="i-ink" d="M20.4,7.5c-.8,8.4.6,16.6-.4,25M12.8,25.4l7.2,7.6l7.4-7.4"/></svg></span></a>
+    </div>
+    <figure class="fig fig-pepper">
+      <svg viewBox="0 0 440 520" role="img" aria-labelledby="pep-title">
+        <title id="pep-title">Field sketch of Pepper, a ginger dachshund-beagle puppy, labelled Canis familiaris, with notes on his worried brow, big black nose, long ears that are darker at the edges, navy collar with a green-and-white zigzag bone tag, white chest stripe and long thin tail.</title>
+        <path class="card-paper" d="M6,7.6 L19.4,7.3 L32.8,8.3 L46.1,7.1 L59.5,8.1 L72.9,7.7 L86.2,7.1 L99.6,8 L113,7.1 L126.4,7.9 L139.8,7.1 L153.1,7.2 L166.5,7.8 L179.9,8.7 L193.2,7.2 L206.6,7.4 L220,8.3 L233.4,8.9 L246.8,8.2 L260.1,7.8 L273.5,9 L286.9,7.1 L300.2,8.7 L313.6,7.6 L327,7.3 L340.4,7.2 L353.8,7.6 L367.1,8.6 L380.5,7.4 L393.9,8.2 L407.2,8.3 L420.6,7.7 L434.1,8 L433.1,21.3 L433.1,34.5 L433.4,47.8 L434.4,61.1 L433.9,74.3 L433.6,87.6 L434.2,100.8 L433.9,114.1 L433.6,127.4 L434.6,140.6 L434.4,153.9 L433.5,167.2 L434.1,180.4 L434.1,193.7 L434.8,206.9 L434.5,220.2 L433.6,233.5 L435,246.7 L433.2,260 L433.8,273.3 L434.5,286.5 L433.3,299.8 L434,313.1 L433.1,326.3 L434.3,339.6 L434.5,352.8 L434.1,366.1 L434.8,379.4 L433.6,392.6 L434.4,405.9 L434.2,419.2 L434.2,432.4 L433.9,445.7 L434.7,458.9 L434.9,472.2 L433.9,485.5 L434.3,498.7 L434,511.1 L420.6,512.4 L407.2,512.3 L393.9,513 L380.5,512.6 L367.1,511.6 L353.8,511.8 L340.4,512.3 L327,511 L313.6,511.9 L300.2,511.3 L286.9,511.2 L273.5,511.1 L260.1,512.5 L246.8,511.3 L233.4,511.5 L220,511.8 L206.6,512.7 L193.2,511.2 L179.9,511.9 L166.5,512.1 L153.1,512.8 L139.8,512.6 L126.4,512.7 L113,511.6 L99.6,511.8 L86.2,511.7 L72.9,512.8 L59.5,512.9 L46.1,511.3 L32.8,511.4 L19.4,511.5 L5.5,512 L6,498.7 L6.2,485.5 L5.5,472.2 L5,458.9 L5.8,445.7 L5.7,432.4 L6.1,419.2 L6.9,405.9 L6.4,392.6 L6,379.4 L6.2,366.1 L6.4,352.8 L5.1,339.6 L6.8,326.3 L6.6,313.1 L6.7,299.8 L6.6,286.5 L5.8,273.3 L5.8,260 L5.2,246.7 L6.3,233.5 L5.1,220.2 L5.1,206.9 L5.4,193.7 L5.3,180.4 L5.7,167.2 L5.1,153.9 L5,140.6 L5.3,127.4 L5.2,114.1 L5.7,100.8 L5.1,87.6 L6.7,74.3 L6.2,61.1 L5.3,47.8 L5.5,34.5 L5.7,21.3Z"/>
+<path class="tape-s" transform="translate(54 22) rotate(-28)" d="M-42.9,-13 L-43,-7.8 L-45.8,-2.6 L-45.7,2.6 L-43.3,7.8 L-43.6,13 L43.9,13 L45,7.8 L44.1,2.6 L44.1,-2.6 L44.1,-7.8 L45.5,-13Z"/>
+<path class="tape-s" transform="translate(388 24) rotate(24)" d="M-43.5,-13 L-43.4,-7.8 L-44.4,-2.6 L-45.2,2.6 L-46,7.8 L-43.9,13 L44.5,13 L43.6,7.8 L44.8,2.6 L43.5,-2.6 L45.1,-7.8 L43.4,-13Z"/>
+<text class="binom" x="30" y="84">Canis familiaris</text><path class="binom-u" d="M30,91 C72,89 134,90 190,88"/>
+<svg class="pep" x="70" y="118" width="300" height="333" viewBox="0 -22 200 222" overflow="visible"><ellipse cx="92" cy="192" rx="74" ry="6.5" fill="#2A2033" opacity=".14"></ellipse><g class="tail" style="transform-origin:38px 150px"><path d="M38,152 C20,148 10,130 16,112" fill="none" stroke="#2B221B" stroke-width="10.5" stroke-linecap="round" stroke-linejoin="round"></path><path d="M38,152 C20,148 10,130 16,112" fill="none" stroke="#C27B45" stroke-width="4.6" stroke-linecap="round" stroke-linejoin="round"></path></g><clipPath id="fjp-body"><path d="M30,188 C20,160 30,128 60,116 C84,106 110,110 124,124 C136,136 138,160 134,188 Z"></path></clipPath><path d="M98,148 L98,186 Q98,191 104,191 L118,191 Q123,191 120,186 L116,148 Z" fill="#A2602F" stroke="#2B221B" stroke-width="4.2" stroke-linejoin="round" stroke-linecap="round"></path><path d="M30,188 C20,160 30,128 60,116 C84,106 110,110 124,124 C136,136 138,160 134,188 Z" fill="#C27B45" stroke="#2B221B" stroke-width="4.2" stroke-linejoin="round" stroke-linecap="round"></path><path d="M63,117 C66,102 72,90 82,80 L122,86 C125,98 128,112 127.300,128 C112,132 84,128 63,117 Z" fill="#C27B45"></path><path d="M63,117 C66,102 72,90 82,80" fill="none" stroke="#2B221B" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round"></path><path d="M122,86 C125,98 128,112 127.300,128" fill="none" stroke="#2B221B" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round"></path><g clip-path="url(#fjp-body)"><path d="M126,124 C136,138 138,160 134,180 C126,170 120,150 120,132 Z" fill="#F8EFE0"></path></g><path d="M113,150 L113,186 Q113,191 120,191 L135,191 Q141,191 138,186 L133,150 Z" fill="#C27B45"></path><path d="M113,150 L113,186 Q113,191 120,191 L135,191 Q141,191 138,186 L133,150" fill="none" stroke="#2B221B" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round"></path><path d="M124,185 v5.500 M130,185 v5.500" fill="none" stroke="#2B221B" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"></path><path d="M42,188 C42,166 54,150 74,150" fill="none" stroke="#2B221B" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"></path><path d="M52,189 C52,181 62,179 74,180 C86,181 90,185 88,189 C86,193 54,194 52,189 Z" fill="#C27B45" stroke="#2B221B" stroke-width="4.2" stroke-linejoin="round" stroke-linecap="round"></path><path d="M76,184 v5.500 M82,184 v5.500" fill="none" stroke="#2B221B" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"></path><path d="M70,96 C88,104 110,108 128,106" fill="none" stroke="#2B221B" stroke-width="12.5" stroke-linecap="round" stroke-linejoin="round"></path><path d="M70,96 C88,104 110,108 128,106" fill="none" stroke="#2E3566" stroke-width="7.2" stroke-linecap="round" stroke-linejoin="round"></path><circle cx="96" cy="104" r="1.1" fill="#7682C6"></circle><circle cx="105" cy="105.7" r="1.1" fill="#7682C6"></circle><circle cx="114" cy="106.4" r="1.1" fill="#7682C6"></circle><circle cx="122.5" cy="106.4" r="1.1" fill="#7682C6"></circle><circle cx="127" cy="113.5" r="3.2" fill="none" stroke="#C5CBD3" stroke-width="2.2"></circle><g transform="translate(128.5 125.5) rotate(8) scale(1)"><clipPath id="fjp-tag"><rect x="-9" y="-3.5" width="18" height="7"></rect><circle cx="-9" cy="-3.2" r="3.6"></circle><circle cx="-9" cy="3.2" r="3.6"></circle><circle cx="9" cy="-3.2" r="3.6"></circle><circle cx="9" cy="3.2" r="3.6"></circle></clipPath><g fill="#2B221B"><rect x="-9.9" y="-4.4" width="19.8" height="8.8"></rect><circle cx="-9" cy="-3.2" r="4.5"></circle><circle cx="-9" cy="3.2" r="4.5"></circle><circle cx="9" cy="-3.2" r="4.5"></circle><circle cx="9" cy="3.2" r="4.5"></circle></g><g fill="#F8FBF2"><rect x="-9" y="-3.5" width="18" height="7"></rect><circle cx="-9" cy="-3.2" r="3.6"></circle><circle cx="-9" cy="3.2" r="3.6"></circle><circle cx="9" cy="-3.2" r="3.6"></circle><circle cx="9" cy="3.2" r="3.6"></circle></g><path clip-path="url(#fjp-tag)" d="M-15,-7.0 l2.5,-2.1 l2.5,2.1 l2.5,-2.1 l2.5,2.1 l2.5,-2.1 l2.5,2.1 l2.5,-2.1 l2.5,2.1 l2.5,-2.1 l2.5,2.1 l2.5,-2.1 l2.5,2.1 M-15,-3.4 l2.5,-2.1 l2.5,2.1 l2.5,-2.1 l2.5,2.1 l2.5,-2.1 l2.5,2.1 l2.5,-2.1 l2.5,2.1 l2.5,-2.1 l2.5,2.1 l2.5,-2.1 l2.5,2.1 M-15,0.2 l2.5,-2.1 l2.5,2.1 l2.5,-2.1 l2.5,2.1 l2.5,-2.1 l2.5,2.1 l2.5,-2.1 l2.5,2.1 l2.5,-2.1 l2.5,2.1 l2.5,-2.1 l2.5,2.1 M-15,3.8 l2.5,-2.1 l2.5,2.1 l2.5,-2.1 l2.5,2.1 l2.5,-2.1 l2.5,2.1 l2.5,-2.1 l2.5,2.1 l2.5,-2.1 l2.5,2.1 l2.5,-2.1 l2.5,2.1 " fill="none" stroke="#76BD4C" stroke-width="1.7"></path></g><g class="head" style="transform-origin:110px 104px"><g transform="rotate(0 110 104) translate(110 104) scale(1.1) translate(-110 -104)"><circle cx="107" cy="62" r="36" fill="#C27B45" stroke="#2B221B" stroke-width="4.2"></circle><ellipse cx="146" cy="76" rx="32" ry="18" fill="#C27B45" stroke="#2B221B" stroke-width="4.2"></ellipse><circle cx="107" cy="62" r="33.8" fill="#C27B45"></circle><ellipse cx="145" cy="76" rx="29.8" ry="15.8" fill="#C27B45"></ellipse><path d="M124,85 C138,92 160,94 175,86 C171,94 155,98 140,96 C130,95 124,90 124,85 Z" fill="#E6BC92"></path><path d="M94,38 q5,-3 10,-1 M97,44 q5,-3 10,-1" fill="none" stroke="#2B221B" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" opacity=".85"></path><ellipse cx="122" cy="56" rx="5" ry="7" fill="#2B221B"></ellipse><circle cx="120.3" cy="52.8" r="1.8" fill="#fff"></circle><circle cx="123.4" cy="59.2" r="0.8" fill="#fff"></circle><path d="M114.500,50 q7.500,-5 15,0" fill="none" stroke="#2B221B" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"></path><path d="M113,43 q8,-5 15,-1" fill="none" stroke="#2B221B" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"></path><path d="M140,91 q12,6 27,-4" fill="none" stroke="#2B221B" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"></path><path d="M140,91 q-4,0 -6,-3" fill="none" stroke="#2B221B" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"></path><ellipse cx="176" cy="70" rx="10.5" ry="8.8" fill="#2B211D"></ellipse><ellipse cx="172" cy="66.5" rx="3.2" ry="1.8" fill="#fff" opacity=".5"></ellipse><circle cx="151" cy="84" r="1.3" fill="#2B221B"></circle><circle cx="157" cy="83" r="1.3" fill="#2B221B"></circle><circle cx="155" cy="88" r="1.3" fill="#2B221B"></circle><g class="ear" style="transform-origin:90px 36px"><clipPath id="fjp-ear"><path d="M90,32 C72,30 62,46 62,66 C60,92 64,116 74,128 C82,136 96,132 98,118 C102,96 102,70 100,50 C99,40 96,33 90,32 Z"></path></clipPath><path d="M90,32 C72,30 62,46 62,66 C60,92 64,116 74,128 C82,136 96,132 98,118 C102,96 102,70 100,50 C99,40 96,33 90,32 Z" fill="#9C5932" stroke="#2B221B" stroke-width="4.2" stroke-linejoin="round" stroke-linecap="round"></path><g clip-path="url(#fjp-ear)"><ellipse cx="76" cy="130" rx="24" ry="15" fill="#6E3D1F" opacity=".7"></ellipse></g><path d="M91,46 C85,62 85,82 87,98" fill="none" stroke="#2B221B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" opacity=".45"></path></g></g></g></svg>
+<g class="notes"><text class="note" x="238" y="138"><tspan x="238" dy="0">worried brow</tspan></text><path class="leader" d="M262,146 Q245.8,173.2 222,194"/><circle class="leader-dot" cx="222" cy="194" r="2.4"/><text class="note" x="336" y="178"><tspan x="336" dy="0">big black</tspan><tspan x="336" dy="26">nose</tspan></text><path class="leader" d="M364,210 Q359.8,222.5 352,233"/><circle class="leader-dot" cx="352" cy="233" r="2.4"/><text class="note" x="24" y="200"><tspan x="24" dy="0">long ears,</tspan><tspan x="24" dy="26">darker at</tspan><tspan x="24" dy="26">the edges</tspan></text><path class="leader" d="M112,248 Q147.6,272 174,306"/><circle class="leader-dot" cx="174" cy="306" r="2.4"/><text class="note" x="290" y="318"><tspan x="290" dy="0">navy collar,</tspan><tspan x="290" dy="26">zigzag bone tag</tspan></text><path class="leader" d="M287,312 Q276.1,317.8 264,320"/><circle class="leader-dot" cx="264" cy="320" r="2.4"/><text class="note" x="300" y="404"><tspan x="300" dy="0">white chest</tspan><tspan x="300" dy="26">stripe</tspan></text><path class="leader" d="M296,408 Q274.6,389.9 260,366"/><circle class="leader-dot" cx="260" cy="366" r="2.4"/><text class="note" x="24" y="486"><tspan x="24" dy="0">long, thin tail</tspan></text><path class="leader" d="M62,466 Q68.4,397.3 96,334"/><circle class="leader-dot" cx="96" cy="334" r="2.4"/></g>
+      </svg>
+      <figcaption><span class="fig-no">Fig. 1</span>Pepper, who stars in every game: a ginger dachshund-beagle puppy. “Dachshund” is German for “badger dog”. He often tilts his head.</figcaption>
+    </figure>
+  </div>
+</header>
+
+<main id="main">
+  <section class="section" aria-labelledby="promises-h">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="kicker">Field checklist</p>
+        <h2 id="promises-h">In every game</h2>
+      </div>
+      <div class="checklist">
+        <div>
+          <p class="col-label">left out, on purpose</p>
+          <ul class="promise-list">
+            <li><svg class="icon" viewBox="0 0 40 40" aria-hidden="true" focusable="false"><path class="i-wash i-wash-ochre" transform="rotate(10 20 20) translate(1.6 1.4)" d="M20.4,6.2C28.6,5.6 34.6,11.4 34.3,20.1C34,28.6 28.3,34.4 19.8,34.2C11.6,34 5.9,28.4 6.1,20.3C6.3,11.9 12.2,6.8 20.4,6.2Z"/><path class="i-ink" d="M9.5,17.2h5l12-7v20.6l-12-7h-5a1.6,1.6 0 0 1-1.6-1.6v-3.4a1.6,1.6 0 0 1 1.6-1.6zM12.6,23.8l2.3,7h3.4l-1.9-7M30.6,16.4q2.4,4.1 0,8.2"/><path class="i-slash" d="M8.5,33.5 L33,7"/></svg>No ads</li>
+            <li><svg class="icon" viewBox="0 0 40 40" aria-hidden="true" focusable="false"><path class="i-wash i-wash-ochre" transform="rotate(60 20 20) translate(1.6 1.4)" d="M20.4,6.2C28.6,5.6 34.6,11.4 34.3,20.1C34,28.6 28.3,34.4 19.8,34.2C11.6,34 5.9,28.4 6.1,20.3C6.3,11.9 12.2,6.8 20.4,6.2Z"/><circle class="i-ink" cx="13.6" cy="27.6" r="5"/><circle class="i-ink" cx="26.4" cy="27.6" r="5"/><path class="i-ink" d="M8.8,25.5L11,13h5.6l1.6,12.5M21.8,25.5l1.6-12.5H29l2.2,12.5M18.2,18.2h3.6M13.4,8.6v4.4M26.6,8.6v4.4"/><path class="i-slash" d="M8.5,33.5 L33,7"/></svg>No tracking</li>
+            <li><svg class="icon" viewBox="0 0 40 40" aria-hidden="true" focusable="false"><path class="i-wash i-wash-ochre" transform="rotate(120 20 20) translate(1.6 1.4)" d="M20.4,6.2C28.6,5.6 34.6,11.4 34.3,20.1C34,28.6 28.3,34.4 19.8,34.2C11.6,34 5.9,28.4 6.1,20.3C6.3,11.9 12.2,6.8 20.4,6.2Z"/><circle class="i-ink" cx="20" cy="16.4" r="3.8"/><path class="i-ink" d="M10,9.5h20a3,3 0 0 1 3,3v15a3,3 0 0 1-3,3H10a3,3 0 0 1-3-3v-15a3,3 0 0 1 3-3zM12.6,27.4c1.5-4.2 4.3-5.8 7.4-5.8s5.9,1.6 7.4,5.8"/><path class="i-slash" d="M8.5,33.5 L33,7"/></svg>No accounts</li>
+            <li><svg class="icon" viewBox="0 0 40 40" aria-hidden="true" focusable="false"><path class="i-wash i-wash-ochre" transform="rotate(200 20 20) translate(1.6 1.4)" d="M20.4,6.2C28.6,5.6 34.6,11.4 34.3,20.1C34,28.6 28.3,34.4 19.8,34.2C11.6,34 5.9,28.4 6.1,20.3C6.3,11.9 12.2,6.8 20.4,6.2Z"/><circle class="i-ink" cx="27.6" cy="12.7" r="1.9"/><path class="i-ink" d="M21.5,7.5h9.3a2,2 0 0 1 2,2v9.3L19.6,32a2,2 0 0 1-2.8,0L8,23.2a2,2 0 0 1 0-2.8zM27.6,12.6c-3.6-5.4-9.4-5.6-13.4-1.6"/><path class="i-slash" d="M8.5,33.5 L33,7"/></svg>Nothing to buy inside the game</li>
+          </ul>
+        </div>
+        <div>
+          <p class="col-label">built in</p>
+          <ul class="promise-list">
+            <li><svg class="icon" viewBox="0 0 40 40" aria-hidden="true" focusable="false"><path class="i-wash i-wash-sage" transform="rotate(30 20 20) translate(1.6 1.4)" d="M20.4,6.2C28.6,5.6 34.6,11.4 34.3,20.1C34,28.6 28.3,34.4 19.8,34.2C11.6,34 5.9,28.4 6.1,20.3C6.3,11.9 12.2,6.8 20.4,6.2Z"/><path class="i-ink" d="M5.5,31.5L20,9.5L34.5,31.5ZM20,17l-4.6,14.5M20,17l4.6,14.5M2.8,31.5h34.4M20,9.5l-2.6-3.6M20,9.5l2.6-3.6"/></svg>Works without the internet</li>
+            <li><svg class="icon" viewBox="0 0 40 40" aria-hidden="true" focusable="false"><path class="i-wash i-wash-sage" transform="rotate(140 20 20) translate(1.6 1.4)" d="M20.4,6.2C28.6,5.6 34.6,11.4 34.3,20.1C34,28.6 28.3,34.4 19.8,34.2C11.6,34 5.9,28.4 6.1,20.3C6.3,11.9 12.2,6.8 20.4,6.2Z"/><rect class="i-lit" x="22.6" y="14.4" width="9.2" height="4.6" rx="1"/><path class="i-ink" d="M23.6,16.6h7"/><path class="i-ink" d="M20,12.6c-4.2-2.6-9.3-3-14-1.6v19c4.7-1.4 9.8-1 14,1.6c4.2-2.6 9.3-3 14-1.6v-19c-4.7-1.4-9.8-1-14,1.6zM20,12.6v19M9.2,16.6h7M9.2,20.6h7M9.2,24.6h5M23.6,20.6h7M23.6,24.6h7"/></svg>Read aloud, with each word lit up as it is spoken</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="games" aria-labelledby="games-h">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="kicker">Specimens</p>
+        <h2 id="games-h">Our games</h2>
+      </div>
+      <div class="labels">
+        <article class="label" aria-labelledby="peppers-odyssey-h">
+          <div class="label-top">
+            <div class="taped"><img src="peppers-odyssey/icon-256.png" srcset="peppers-odyssey/icon-128.png 128w, peppers-odyssey/icon-256.png 256w, peppers-odyssey/icon-512.png 512w" sizes="88px" width="88" height="88" alt=""><span class="tape"></span><span class="tape"></span></div>
+            <div>
+              <p class="label-no">No. 1</p>
+              <h3 id="peppers-odyssey-h">Pepper’s Odyssey</h3>
+              <p class="label-sub">Greek Myths for Young Readers</p>
+            </div>
+          </div>
+          <p class="label-sum">Pepper, a ginger puppy, leads young readers through fourteen Greek myths, read aloud with every word lit up as it is spoken.</p>
+          <dl><div><dt>Habitat</dt><dd>iPhone and iPad</dd></div><div><dt>Range</dt><dd>ages 6 to 8</dd></div></dl>
+          <p class="stamp">Coming soon <span>to iPhone and iPad</span></p>
+          <p class="label-links"><a href="peppers-odyssey/">The game’s page<span class="vh">: Pepper’s Odyssey</span></a><a href="peppers-odyssey/privacy/">Privacy policy<span class="vh">: Pepper’s Odyssey</span></a></p>
+        </article>
+        <article class="label" aria-labelledby="peppers-night-flight-h">
+          <div class="label-top">
+            <div class="taped"><img src="peppers-night-flight/icon-256.png" srcset="peppers-night-flight/icon-128.png 128w, peppers-night-flight/icon-256.png 256w, peppers-night-flight/icon-512.png 512w" sizes="88px" width="88" height="88" alt=""><span class="tape"></span><span class="tape"></span></div>
+            <div>
+              <p class="label-no">No. 2</p>
+              <h3 id="peppers-night-flight-h">Pepper’s Night Flight</h3>
+              <p class="label-sub">Christmas Eve Around the World</p>
+            </div>
+          </div>
+          <p class="label-sum">Pepper, a ginger puppy in a flying cap, is Santa’s navigator. Follow midnight around the turning Earth on Christmas Eve: thirteen real places, real science, and a drawing at every stop.</p>
+          <dl><div><dt>Habitat</dt><dd>iPhone and iPad</dd></div><div><dt>Range</dt><dd>ages 6 to 8</dd></div></dl>
+          <p class="stamp">Coming soon <span>to iPhone and iPad</span></p>
+          <p class="label-links"><a href="peppers-night-flight/">The game’s page<span class="vh">: Pepper’s Night Flight</span></a><a href="peppers-night-flight/privacy/">Privacy policy<span class="vh">: Pepper’s Night Flight</span></a></p>
+        </article>
+        <article class="label" aria-labelledby="peppers-bug-museum-h">
+          <div class="label-top">
+            <div class="taped"><img src="peppers-bug-museum/icon-256.png" srcset="peppers-bug-museum/icon-128.png 128w, peppers-bug-museum/icon-256.png 256w, peppers-bug-museum/icon-512.png 512w" sizes="88px" width="88" height="88" alt=""><span class="tape"></span><span class="tape"></span></div>
+            <div>
+              <p class="label-no">No. 3</p>
+              <h3 id="peppers-bug-museum-h">Pepper’s Bug Museum</h3>
+              <p class="label-sub">Insects for Young Scientists</p>
+            </div>
+          </div>
+          <p class="label-sum">Pepper, a ginger puppy with a drafting pencil, runs a museum of insects. Open eight drawers, meet each insect in its own words, look closer under the microscope, and draw what you find.</p>
+          <dl><div><dt>Habitat</dt><dd>iPhone and iPad</dd></div><div><dt>Range</dt><dd>ages 6 to 8</dd></div></dl>
+          <p class="stamp">Coming soon <span>to iPhone and iPad</span></p>
+          <p class="label-links"><a href="peppers-bug-museum/">The game’s page<span class="vh">: Pepper’s Bug Museum</span></a><a href="peppers-bug-museum/privacy/">Privacy policy<span class="vh">: Pepper’s Bug Museum</span></a></p>
+        </article>
+        <div class="slot">
+          <span class="corner" aria-hidden="true"></span><span class="corner" aria-hidden="true"></span><span class="corner" aria-hidden="true"></span><span class="corner" aria-hidden="true"></span>
+          <p class="label-no">No. 4</p>
+          <h3>More to come</h3>
+          <p>More games are on the way.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="section">
+    <div class="wrap letters">
+      <section aria-labelledby="write-h">
+        <h2 id="write-h">Write to us</h2>
+        <p class="letter-p">Questions or ideas? Write to <a class="mail" href="mailto:teawhale@icloud.com">teawhale@icloud.com</a></p>
+      </section>
+      <section aria-labelledby="privacy-h">
+        <h2 id="privacy-h">Privacy</h2>
+        <p class="letter-p">Our games collect nothing. Each game’s page has its full privacy policy.</p>
+      </section>
+    </div>
+  </div>
+</main>
+
+<footer class="foot">
+  <div class="wrap foot-inner">
+    <figure class="track"><svg class="paw" viewBox="0 0 64 64" aria-hidden="true" focusable="false"><g class="paw-ink"><path d="M20,44C20,36 26,33 32,33C38,33 44,36 44,44C44,49 42,52 39,52C37.5,52 36.5,50.5 35.5,51.2C34.5,52.2 33.4,53 32,53C30.6,53 29.5,52.2 28.5,51.2C27.5,50.5 26.5,52 25,52C22,52 20,49 20,44Z"/><ellipse cx="14.6" cy="31.2" rx="4.5" ry="6.2" transform="rotate(-28 14.6 31.2)"/><ellipse cx="25.6" cy="21.4" rx="4.8" ry="6.6" transform="rotate(-9 25.6 21.4)"/><ellipse cx="38.4" cy="21.4" rx="4.8" ry="6.6" transform="rotate(9 38.4 21.4)"/><ellipse cx="49.4" cy="31.2" rx="4.5" ry="6.2" transform="rotate(28 49.4 31.2)"/><path transform="translate(11.4 22.6) rotate(-30)" d="M-1.9,2.6Q0,-4.2 1.9,2.6Q0,3.6 -1.9,2.6Z"/><path transform="translate(24.2 11.6) rotate(-9)" d="M-1.9,2.6Q0,-4.2 1.9,2.6Q0,3.6 -1.9,2.6Z"/><path transform="translate(39.8 11.6) rotate(9)" d="M-1.9,2.6Q0,-4.2 1.9,2.6Q0,3.6 -1.9,2.6Z"/><path transform="translate(52.6 22.6) rotate(30)" d="M-1.9,2.6Q0,-4.2 1.9,2.6Q0,3.6 -1.9,2.6Z"/></g></svg><figcaption><span class="fig-no">Fig. 2</span>Pepper’s track. Dogs can’t pull their claws in, so their claw marks show.</figcaption></figure>
+    <p class="copy">© 2026 Pepper Pup Studio.</p>
+  </div>
+</footer>
+
+<script>
+/* Tap Pepper and he tilts his head (the page works without this). */
+(function () {
+  var card = document.querySelector('.fig-pepper > svg'), pep = card && card.querySelector('.pep'), timer = 0;
+  if (!card || !pep) return;
+  card.addEventListener('click', function () {
+    pep.classList.add('is-tilted');
+    clearTimeout(timer);
+    timer = setTimeout(function () { pep.classList.remove('is-tilted'); }, 1800);
+  });
+})();
+</script>
 </body>
 </html>
